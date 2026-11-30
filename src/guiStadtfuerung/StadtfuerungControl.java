@@ -1,4 +1,4 @@
-package gui;
+package guiStadtfuerung;
 
 import java.io.IOException;
 
@@ -11,7 +11,7 @@ public class StadtfuerungControl {
 	private StadtfuerungView sView;
 
 	public StadtfuerungControl(Stage primaryStage) {
-		this.sModel = new StadtfuerungModel();
+		this.sModel = StadtfuerungModel.getInstance();
 		this.sView = new StadtfuerungView(this.sModel, this, primaryStage);
 	}
 

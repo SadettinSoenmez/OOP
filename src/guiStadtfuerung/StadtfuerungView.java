@@ -1,7 +1,8 @@
-package gui;
+package guiStadtfuerung;
 
 import business.Stadtfuehrung;
 import business.StadtfuerungModel;
+import gui.ObserverVonSoenmez;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
@@ -19,7 +20,7 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import ownUtil.MeldungsfensterAnzeiger;
 
-public class StadtfuerungView {
+public class StadtfuerungView implements ObserverVonSoenmez {
 	private StadtfuerungModel sModel;
 	private StadtfuerungControl sControl;
 	
@@ -53,10 +54,14 @@ public class StadtfuerungView {
 		this.sModel = sModel;
 		this.sControl = sControl;
 		
+		this.sModel.addObserverVonSoenmez(this);
+		
 		Scene scene = new Scene(this.pane, 700, 340);
     	primaryStage.setScene(scene);
     	primaryStage.setTitle("Verwaltung von Stadtfuehrungen");
     	primaryStage.show();
+    	primaryStage.setOnCloseRequest(e -> this.sModel.removeObserverVonSoenmez(this));
+    	
     	this.initKomponenten();
 		this.initListener();
 	}
@@ -196,4 +201,9 @@ public class StadtfuerungView {
        	new MeldungsfensterAnzeiger(AlertType.ERROR,
         	"Fehler", meldung).zeigeMeldungsfensterAn();
     }
+
+	@Override
+	public void updateVonSoenmez() {
+		this.zeigeStadtfuehrungenAn();
+	}
 }
