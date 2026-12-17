@@ -1,5 +1,6 @@
 package gui;
 
+import business.Stadtfuehrung;
 import business.StadtfuerungModel;
 import javafx.event.*;
 import javafx.scene.Scene;
@@ -73,16 +74,19 @@ private StadtfuerungModel stadtfuehrungenModel;
    	    });
     }
    
-    public void zeigeStadtfuehrungenAn(){
-    		if(StadtfuerungModel.getInstance() != null){
-    			txtAnzeigeStadtfuehrungen.setText(
-    				stadtfuehrungenModel.getStadtfuehrung()    				
- 				.gibStadtfuehrungZurueck(' '));
-    		}
-    		else{
-    			zeigeInformationsfensterAn(
- 				"Bisher wurde keine Stadtführung aufgenommen!");
-    		}
+    public void zeigeStadtfuehrungenAn() {
+    		String str = "";
+		
+		for (Stadtfuehrung s : StadtfuerungModel.getInstance().getStadtfuehrungen()) {
+			str += s.gibStadtfuehrungZurueck(' ');
+			str += "\n";
+		}
+		
+		if (!str.isEmpty()) {
+			txtAnzeigeStadtfuehrungen.setText(str);
+		} else {
+			zeigeInformationsfensterAn("Bisher wurde keine Stadtführung aufgenommen!");	
+		}
     }	
    
     private void zeigeInformationsfensterAn(String meldung){

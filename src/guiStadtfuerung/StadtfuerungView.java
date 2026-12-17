@@ -159,13 +159,9 @@ public class StadtfuerungView implements ObserverVonSoenmez {
 		    public void handle(ActionEvent e) {
 		    	sControl.leseAusDatei("txt");
 		    }
-    	});
-	    mnItmCsvExport.setOnAction(new EventHandler<ActionEvent>() {
-			@Override
-			public void handle(ActionEvent e) {
-				sControl.schreibeStadtfuehrungenInCsvDatei();
-			}
-	    });
+    		});
+	    
+	    mnItmCsvExport.setOnAction(e -> sControl.schreibeStadtfuehrungenInCsvDatei());
     }
 
     private void nehmeStadtfuehrungAuf(){
@@ -183,13 +179,18 @@ public class StadtfuerungView implements ObserverVonSoenmez {
     }
 
     private void zeigeStadtfuehrungenAn(){
-    	if(sModel.getStadtfuehrung() != null){
-    		txtAnzeige.setText(
-    			sModel.getStadtfuehrung().gibStadtfuehrungZurueck(' '));
-    	}
-    	else{
-    		zeigeInformationsfensterAn("Bisher wurde keine Stadtfuehrung aufgenommen!");
-    	}
+    		String str = "";
+    		
+    		for (Stadtfuehrung s : sModel.getStadtfuehrungen()) {
+    			str += s.gibStadtfuehrungZurueck(' ');
+    			str += "\n";
+    		}
+    		
+    		if (!str.isEmpty()) {
+    			txtAnzeige.setText(str);
+    		} else {
+    			zeigeInformationsfensterAn("Bisher wurde keine Stadtfuehrung aufgenommen!");    			
+    		}
     }
 
     public void zeigeInformationsfensterAn(String meldung){

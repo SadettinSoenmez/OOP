@@ -16,7 +16,7 @@ public class StadtfuerungControl {
 	}
 
 	public void nehmeStadtfuehrungAuf(Stadtfuehrung s) {
-		this.sModel.setStadtfuehrung(s);
+		this.sModel.addStadtfuehrung(s);
 		this.sView.zeigeInformationsfensterAn("Die Stadtfuehrung wurde aufgenommen!");
 	}
 
